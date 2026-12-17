@@ -1872,6 +1872,83 @@ return [
         'response' => AdOceanSdk\Advertising\Response\ProjectStatusUpdatePostResponse::class,
     ],
     /**
+    * @desc 获取项目下剩余可建调控任务数量
+    * @doc  https://open.oceanengine.com/labels/7/docs/1872130175108228
+    **/
+    'openProjectStdProjectToolsGetApi' => [
+        'desc' => '获取项目下剩余可建调控任务数量',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1872130175108228',
+        'call' => AdOceanSdk\OcProject\Api\ProjectStdProjectToolsGetApi::class,
+        'params' => AdOceanSdk\OcProject\Params\ProjectStdProjectToolsGetParams::class,
+        'response' => AdOceanSdk\OcProject\Response\ProjectStdProjectToolsGetResponse::class,
+    ],
+    /**
+    * @desc 获取项目/调控任务保障历史列表
+    * @doc  https://open.oceanengine.com/labels/7/docs/1872131888860160
+    **/
+    'openProjectToolsCompensateHistoryListGetApi' => [
+        'desc' => '获取项目/调控任务保障历史列表',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1872131888860160',
+        'call' => AdOceanSdk\OcProject\Api\ProjectToolsCompensateHistoryListGetApi::class,
+        'params' => AdOceanSdk\OcProject\Params\ProjectToolsCompensateHistoryListGetParams::class,
+        'response' => AdOceanSdk\OcProject\Response\ProjectToolsCompensateHistoryListGetResponse::class,
+    ],
+    /**
+    * @desc 获取任务成本保障状态
+    * @doc  https://open.oceanengine.com/labels/7/docs/1872133236794380
+    **/
+    'openProjectToolsCostProtectStatusGetApi' => [
+        'desc' => '获取任务成本保障状态',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1872133236794380',
+        'call' => AdOceanSdk\OcProject\Api\ProjectToolsCostProtectStatusGetApi::class,
+        'params' => AdOceanSdk\OcProject\Params\ProjectToolsCostProtectStatusGetParams::class,
+        'response' => AdOceanSdk\OcProject\Response\ProjectToolsCostProtectStatusGetResponse::class,
+    ],
+    /**
+    * @desc 创建素材起量调控任务
+    * @doc  https://open.oceanengine.com/labels/7/docs/1872041259727386
+    **/
+    'openProjectToolsMaterialRaiseCreatePostApi' => [
+        'desc' => '创建素材起量调控任务',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1872041259727386',
+        'call' => AdOceanSdk\OcProject\Api\ProjectToolsMaterialRaiseCreatePostApi::class,
+        'params' => AdOceanSdk\OcProject\Params\ProjectToolsMaterialRaiseCreatePostParams::class,
+        'response' => AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseCreatePostResponse::class,
+    ],
+    /**
+    * @desc 删除素材起量调控任务
+    * @doc  https://open.oceanengine.com/labels/7/docs/1872038932102156
+    **/
+    'openProjectToolsMaterialRaiseDeletePostApi' => [
+        'desc' => '删除素材起量调控任务',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1872038932102156',
+        'call' => AdOceanSdk\OcProject\Api\ProjectToolsMaterialRaiseDeletePostApi::class,
+        'params' => AdOceanSdk\OcProject\Params\ProjectToolsMaterialRaiseDeletePostParams::class,
+        'response' => AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseDeletePostResponse::class,
+    ],
+    /**
+    * @desc 获取素材起量调控任务列表
+    * @doc  https://open.oceanengine.com/labels/7/docs/1872033559772938
+    **/
+    'openProjectToolsMaterialRaiseGetApi' => [
+        'desc' => '获取素材起量调控任务列表',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1872033559772938',
+        'call' => AdOceanSdk\OcProject\Api\ProjectToolsMaterialRaiseGetApi::class,
+        'params' => AdOceanSdk\OcProject\Params\ProjectToolsMaterialRaiseGetParams::class,
+        'response' => AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseGetResponse::class,
+    ],
+    /**
+    * @desc 编辑素材起量调控任务NEW
+    * @doc  https://open.oceanengine.com/labels/7/docs/1883614245400586
+    **/
+    'openProjectToolsMaterialRaiseUpdatePostApi' => [
+        'desc' => '编辑素材起量调控任务NEW',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1883614245400586',
+        'call' => AdOceanSdk\OcProject\Api\ProjectToolsMaterialRaiseUpdatePostApi::class,
+        'params' => AdOceanSdk\OcProject\Params\ProjectToolsMaterialRaiseUpdatePostParams::class,
+        'response' => AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseUpdatePostResponse::class,
+    ],
+    /**
     * @desc 更新项目
     * @doc  https://open.oceanengine.com/labels/7/docs/1740936504522831
     **/
@@ -2739,6 +2816,17 @@ return [
         'call' => AdOceanSdk\Tools\Api\ToolsEventAssetsGetApi::class,
         'params' => AdOceanSdk\Tools\Params\ToolsEventAssetsGetParams::class,
         'response' => AdOceanSdk\Tools\Response\ToolsEventAssetsGetResponse::class,
+    ],
+    /**
+    * @desc 查询白名单能力
+    * @doc  https://open.oceanengine.com/labels/7/docs/1763407285579840
+    **/
+    'openToolsGrayGetApi' => [
+        'desc' => '查询白名单能力',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1763407285579840',
+        'call' => AdOceanSdk\Tools\Api\ToolsGrayGetApi::class,
+        'params' => AdOceanSdk\Tools\Params\ToolsGrayGetParams::class,
+        'response' => AdOceanSdk\Tools\Response\ToolsGrayGetResponse::class,
     ],
     /**
     * @desc 获取活动记录

@@ -2049,6 +2049,90 @@ trait OpenApiMethodsTrait
     }
 
     /**
+     * 获取项目下剩余可建调控任务数量
+     * https://open.oceanengine.com/labels/7/docs/1872130175108228
+     */
+    public function openProjectStdProjectToolsGetApi(\AdOceanSdk\OcProject\Params\ProjectStdProjectToolsGetParams|array $params = []): \AdOceanSdk\OcProject\Response\ProjectStdProjectToolsGetResponse
+    {
+        /** @var \AdOceanSdk\OcProject\Response\ProjectStdProjectToolsGetResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 获取项目/调控任务保障历史列表
+     * https://open.oceanengine.com/labels/7/docs/1872131888860160
+     */
+    public function openProjectToolsCompensateHistoryListGetApi(\AdOceanSdk\OcProject\Params\ProjectToolsCompensateHistoryListGetParams|array $params = []): \AdOceanSdk\OcProject\Response\ProjectToolsCompensateHistoryListGetResponse
+    {
+        /** @var \AdOceanSdk\OcProject\Response\ProjectToolsCompensateHistoryListGetResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 获取任务成本保障状态
+     * https://open.oceanengine.com/labels/7/docs/1872133236794380
+     */
+    public function openProjectToolsCostProtectStatusGetApi(\AdOceanSdk\OcProject\Params\ProjectToolsCostProtectStatusGetParams|array $params = []): \AdOceanSdk\OcProject\Response\ProjectToolsCostProtectStatusGetResponse
+    {
+        /** @var \AdOceanSdk\OcProject\Response\ProjectToolsCostProtectStatusGetResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 创建素材起量调控任务
+     * https://open.oceanengine.com/labels/7/docs/1872041259727386
+     */
+    public function openProjectToolsMaterialRaiseCreatePostApi(\AdOceanSdk\OcProject\Params\ProjectToolsMaterialRaiseCreatePostParams|array $params = []): \AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseCreatePostResponse
+    {
+        /** @var \AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseCreatePostResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 删除素材起量调控任务
+     * https://open.oceanengine.com/labels/7/docs/1872038932102156
+     */
+    public function openProjectToolsMaterialRaiseDeletePostApi(\AdOceanSdk\OcProject\Params\ProjectToolsMaterialRaiseDeletePostParams|array $params = []): \AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseDeletePostResponse
+    {
+        /** @var \AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseDeletePostResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 获取素材起量调控任务列表
+     * https://open.oceanengine.com/labels/7/docs/1872033559772938
+     */
+    public function openProjectToolsMaterialRaiseGetApi(\AdOceanSdk\OcProject\Params\ProjectToolsMaterialRaiseGetParams|array $params = []): \AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseGetResponse
+    {
+        /** @var \AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseGetResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 编辑素材起量调控任务NEW
+     * https://open.oceanengine.com/labels/7/docs/1883614245400586
+     */
+    public function openProjectToolsMaterialRaiseUpdatePostApi(\AdOceanSdk\OcProject\Params\ProjectToolsMaterialRaiseUpdatePostParams|array $params = []): \AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseUpdatePostResponse
+    {
+        /** @var \AdOceanSdk\OcProject\Response\ProjectToolsMaterialRaiseUpdatePostResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
      * 更新项目
      * https://open.oceanengine.com/labels/7/docs/1740936504522831
      */
@@ -2991,6 +3075,18 @@ trait OpenApiMethodsTrait
     public function openToolsEventAssetsGetApi(\AdOceanSdk\Tools\Params\ToolsEventAssetsGetParams|array $params = []): \AdOceanSdk\Tools\Response\ToolsEventAssetsGetResponse
     {
         /** @var \AdOceanSdk\Tools\Response\ToolsEventAssetsGetResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 查询白名单能力
+     * https://open.oceanengine.com/labels/7/docs/1763407285579840
+     */
+    public function openToolsGrayGetApi(\AdOceanSdk\Tools\Params\ToolsGrayGetParams|array $params = []): \AdOceanSdk\Tools\Response\ToolsGrayGetResponse
+    {
+        /** @var \AdOceanSdk\Tools\Response\ToolsGrayGetResponse $response */
         $response = $this->callApi(__FUNCTION__, $params);
 
         return $response;

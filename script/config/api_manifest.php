@@ -114,6 +114,148 @@ return array (
     ),
     'naming_strategy' => 'legacy',
   ),
+  'openProjectStdProjectToolsGetApi' => 
+  array (
+    'desc' => '获取项目下剩余可建调控任务数量',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1872130175108228',
+    'call' => 'AdOceanSdk\\OcProject\\Api\\ProjectStdProjectToolsGetApi',
+    'params' => 'AdOceanSdk\\OcProject\\Params\\ProjectStdProjectToolsGetParams',
+    'response' => 'AdOceanSdk\\OcProject\\Response\\ProjectStdProjectToolsGetResponse',
+    'request_method' => 'GET',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/oc_project/std_project/tools/get/',
+    'generated_files' => 
+    array (
+      0 => 'OcProject/Params/ProjectStdProjectToolsGetParams.php',
+      1 => 'OcProject/Data/ProjectStdProjectToolsGetResponseProjectAdjustInfoAudienceAdjustInfoData.php',
+      2 => 'OcProject/Data/ProjectStdProjectToolsGetResponseProjectAdjustInfoKeywordsAdjustInfoData.php',
+      3 => 'OcProject/Data/ProjectStdProjectToolsGetResponseProjectAdjustInfoMaterialAdjustInfoData.php',
+      4 => 'OcProject/Data/ProjectStdProjectToolsGetResponseProjectAdjustInfoData.php',
+      5 => 'OcProject/Data/ProjectStdProjectToolsGetResponseData.php',
+      6 => 'OcProject/Response/ProjectStdProjectToolsGetResponse.php',
+      7 => 'OcProject/Api/ProjectStdProjectToolsGetApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openProjectToolsCompensateHistoryListGetApi' => 
+  array (
+    'desc' => '获取项目/调控任务保障历史列表',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1872131888860160',
+    'call' => 'AdOceanSdk\\OcProject\\Api\\ProjectToolsCompensateHistoryListGetApi',
+    'params' => 'AdOceanSdk\\OcProject\\Params\\ProjectToolsCompensateHistoryListGetParams',
+    'response' => 'AdOceanSdk\\OcProject\\Response\\ProjectToolsCompensateHistoryListGetResponse',
+    'request_method' => 'GET',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/oc_project/tools/compensate_history_list/get/',
+    'generated_files' => 
+    array (
+      0 => 'OcProject/Params/ProjectToolsCompensateHistoryListGetParams.php',
+      1 => 'OcProject/Data/ProjectToolsCompensateHistoryListGetResponseCompensateHistoryListData.php',
+      2 => 'OcProject/Data/ProjectToolsCompensateHistoryListGetResponseData.php',
+      3 => 'OcProject/Response/ProjectToolsCompensateHistoryListGetResponse.php',
+      4 => 'OcProject/Api/ProjectToolsCompensateHistoryListGetApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openProjectToolsCostProtectStatusGetApi' => 
+  array (
+    'desc' => '获取任务成本保障状态',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1872133236794380',
+    'call' => 'AdOceanSdk\\OcProject\\Api\\ProjectToolsCostProtectStatusGetApi',
+    'params' => 'AdOceanSdk\\OcProject\\Params\\ProjectToolsCostProtectStatusGetParams',
+    'response' => 'AdOceanSdk\\OcProject\\Response\\ProjectToolsCostProtectStatusGetResponse',
+    'request_method' => 'GET',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/oc_project/tools/cost_protect_status/get/',
+    'generated_files' => 
+    array (
+      0 => 'OcProject/Params/ProjectToolsCostProtectStatusGetParams.php',
+      1 => 'OcProject/Data/ProjectToolsCostProtectStatusGetResponseListData.php',
+      2 => 'OcProject/Data/ProjectToolsCostProtectStatusGetResponseData.php',
+      3 => 'OcProject/Response/ProjectToolsCostProtectStatusGetResponse.php',
+      4 => 'OcProject/Api/ProjectToolsCostProtectStatusGetApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openProjectToolsMaterialRaiseCreatePostApi' => 
+  array (
+    'desc' => '创建素材起量调控任务',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1872041259727386',
+    'call' => 'AdOceanSdk\\OcProject\\Api\\ProjectToolsMaterialRaiseCreatePostApi',
+    'params' => 'AdOceanSdk\\OcProject\\Params\\ProjectToolsMaterialRaiseCreatePostParams',
+    'response' => 'AdOceanSdk\\OcProject\\Response\\ProjectToolsMaterialRaiseCreatePostResponse',
+    'request_method' => 'POST',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/oc_project/tools_material_raise/create/',
+    'generated_files' => 
+    array (
+      0 => 'OcProject/Data/ProjectToolsMaterialRaiseCreatePostParamRaiseInfoData.php',
+      1 => 'OcProject/Params/ProjectToolsMaterialRaiseCreatePostParams.php',
+      2 => 'OcProject/Data/ProjectToolsMaterialRaiseCreatePostResponseErrorMaterialErrorMessageListData.php',
+      3 => 'OcProject/Data/ProjectToolsMaterialRaiseCreatePostResponseErrorData.php',
+      4 => 'OcProject/Data/ProjectToolsMaterialRaiseCreatePostResponseData.php',
+      5 => 'OcProject/Response/ProjectToolsMaterialRaiseCreatePostResponse.php',
+      6 => 'OcProject/Api/ProjectToolsMaterialRaiseCreatePostApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openProjectToolsMaterialRaiseDeletePostApi' => 
+  array (
+    'desc' => '删除素材起量调控任务',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1872038932102156',
+    'call' => 'AdOceanSdk\\OcProject\\Api\\ProjectToolsMaterialRaiseDeletePostApi',
+    'params' => 'AdOceanSdk\\OcProject\\Params\\ProjectToolsMaterialRaiseDeletePostParams',
+    'response' => 'AdOceanSdk\\OcProject\\Response\\ProjectToolsMaterialRaiseDeletePostResponse',
+    'request_method' => 'POST',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/oc_project/tools_material_raise/delete/',
+    'generated_files' => 
+    array (
+      0 => 'OcProject/Params/ProjectToolsMaterialRaiseDeletePostParams.php',
+      1 => 'OcProject/Data/ProjectToolsMaterialRaiseDeletePostResponseErrorListData.php',
+      2 => 'OcProject/Data/ProjectToolsMaterialRaiseDeletePostResponseDeleteNumberListData.php',
+      3 => 'OcProject/Data/ProjectToolsMaterialRaiseDeletePostResponseData.php',
+      4 => 'OcProject/Response/ProjectToolsMaterialRaiseDeletePostResponse.php',
+      5 => 'OcProject/Api/ProjectToolsMaterialRaiseDeletePostApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openProjectToolsMaterialRaiseGetApi' => 
+  array (
+    'desc' => '获取素材起量调控任务列表',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1872033559772938',
+    'call' => 'AdOceanSdk\\OcProject\\Api\\ProjectToolsMaterialRaiseGetApi',
+    'params' => 'AdOceanSdk\\OcProject\\Params\\ProjectToolsMaterialRaiseGetParams',
+    'response' => 'AdOceanSdk\\OcProject\\Response\\ProjectToolsMaterialRaiseGetResponse',
+    'request_method' => 'GET',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/oc_project/tools_material_raise/get/',
+    'generated_files' => 
+    array (
+      0 => 'OcProject/Data/ProjectToolsMaterialRaiseGetParamFilteringData.php',
+      1 => 'OcProject/Params/ProjectToolsMaterialRaiseGetParams.php',
+      2 => 'OcProject/Data/ProjectToolsMaterialRaiseGetResponseListRaiseInfoData.php',
+      3 => 'OcProject/Data/ProjectToolsMaterialRaiseGetResponseListData.php',
+      4 => 'OcProject/Data/ProjectToolsMaterialRaiseGetResponseData.php',
+      5 => 'OcProject/Response/ProjectToolsMaterialRaiseGetResponse.php',
+      6 => 'OcProject/Api/ProjectToolsMaterialRaiseGetApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openProjectToolsMaterialRaiseUpdatePostApi' => 
+  array (
+    'desc' => '编辑素材起量调控任务NEW',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1883614245400586',
+    'call' => 'AdOceanSdk\\OcProject\\Api\\ProjectToolsMaterialRaiseUpdatePostApi',
+    'params' => 'AdOceanSdk\\OcProject\\Params\\ProjectToolsMaterialRaiseUpdatePostParams',
+    'response' => 'AdOceanSdk\\OcProject\\Response\\ProjectToolsMaterialRaiseUpdatePostResponse',
+    'request_method' => 'POST',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/oc_project/tools_material_raise/update/',
+    'generated_files' => 
+    array (
+      0 => 'OcProject/Data/ProjectToolsMaterialRaiseUpdatePostParamRaiseInfoData.php',
+      1 => 'OcProject/Params/ProjectToolsMaterialRaiseUpdatePostParams.php',
+      2 => 'OcProject/Data/ProjectToolsMaterialRaiseUpdatePostResponseMaterialErrorMessageListData.php',
+      3 => 'OcProject/Data/ProjectToolsMaterialRaiseUpdatePostResponseData.php',
+      4 => 'OcProject/Response/ProjectToolsMaterialRaiseUpdatePostResponse.php',
+      5 => 'OcProject/Api/ProjectToolsMaterialRaiseUpdatePostApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
   'openSubscribeAccountsAddPostApi' => 
   array (
     'desc' => '新增 Adv 订阅',
@@ -165,6 +307,25 @@ return array (
       0 => 'Subscribe/Params/SubscribeAccountsRemovePostParams.php',
       1 => 'Subscribe/Response/SubscribeAccountsRemovePostResponse.php',
       2 => 'Subscribe/Api/SubscribeAccountsRemovePostApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openToolsGrayGetApi' => 
+  array (
+    'desc' => '查询白名单能力',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1763407285579840',
+    'call' => 'AdOceanSdk\\Tools\\Api\\ToolsGrayGetApi',
+    'params' => 'AdOceanSdk\\Tools\\Params\\ToolsGrayGetParams',
+    'response' => 'AdOceanSdk\\Tools\\Response\\ToolsGrayGetResponse',
+    'request_method' => 'GET',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/tools/gray/get/',
+    'generated_files' => 
+    array (
+      0 => 'Tools/Params/ToolsGrayGetParams.php',
+      1 => 'Tools/Data/ToolsGrayGetResponseListData.php',
+      2 => 'Tools/Data/ToolsGrayGetResponseData.php',
+      3 => 'Tools/Response/ToolsGrayGetResponse.php',
+      4 => 'Tools/Api/ToolsGrayGetApi.php',
     ),
     'naming_strategy' => 'legacy',
   ),
