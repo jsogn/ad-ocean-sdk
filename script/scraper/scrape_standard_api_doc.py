@@ -14,6 +14,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 import time
 import sys
 import os
+import subprocess
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SCRIPT_DIR = os.path.join(ROOT_DIR, 'script')
@@ -235,13 +236,16 @@ if len(sys.argv) < 3 or not sys.argv[2]:
     exit('gen code path not valid')
 
 # 运行命令
-exit_code = os.system('cd "{}" && php ./gen_code_template.php {}'.format(SCRIPT_DIR, sys.argv[2]))
-# 检查命令的退出状态码
-if exit_code == 0:
-    # 命令执行成功
-    print("生成模版命令执行成功")
-else:
-    # 命令执行失败
+result = subprocess.run(
+    ['php', './gen_code_template.php', sys.argv[2]],
+    cwd=SCRIPT_DIR,
+)
+if result.returncode != 0:
     print("生成命令执行失败")
+    sys.exit(result.returncode)
+print("生成模版命令执行成功")
 
-exit_code = os.system('sh "{}"'.format(GEN_API_SCRIPT))
+result = subprocess.run(['sh', GEN_API_SCRIPT], cwd=SCRIPT_DIR)
+if result.returncode != 0:
+    print("生成接口配置失败")
+    sys.exit(result.returncode)

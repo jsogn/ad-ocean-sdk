@@ -3,10 +3,10 @@
 namespace AdOceanSdk\Tools\Api;
 
 use AdOceanSdk\Kernel\Interface\RequestParamInterface;
+use AdOceanSdk\Kernel\Support\MultipartPayload;
 use AdOceanSdk\RequestApi;
 use AdOceanSdk\RequestFormatEnum;
 use AdOceanSdk\RequestMethodEnum;
-use GuzzleHttp\Psr7\Utils;
 
 /**
  * @desc 升级版工作台上传视频
@@ -22,24 +22,9 @@ class ToolsEbpVideoUploadPostApi extends RequestApi
 
     public function call(\AdOceanSdk\Tools\Params\ToolsEbpVideoUploadPostParams|RequestParamInterface|array $params = []): \AdOceanSdk\Tools\Response\ToolsEbpVideoUploadPostResponse
     {
-        // 文件上传接口必须用 multipart 格式；数组/Params 统一转为 Guzzle multipart 数组结构
         $params = is_array($params) ? $params : $params->toArray();
-        $formParams = [];
-
-        foreach ($params as $key => $val) {
-            if ($key === 'video_file') {
-                $formParams[] = [
-                    'name'     => $key,
-                    'contents' => is_string($val) ? Utils::tryFopen($val, 'r') : $val,
-                    'filename' => $params['file_name'] ?? '',
-                ];
-            } else {
-                $formParams[] = [
-                    'name'     => $key,
-                    'contents' => $val,
-                ];
-            }
-        }
+        $filename = isset($params['file_name']) && is_string($params['file_name']) ? $params['file_name'] : null;
+        $formParams = MultipartPayload::build($params, 'video_file', $filename);
 
         $response = parent::call($formParams);
 

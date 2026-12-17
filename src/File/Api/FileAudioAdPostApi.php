@@ -3,7 +3,9 @@
 namespace AdOceanSdk\File\Api;
 
 use AdOceanSdk\Kernel\Interface\RequestParamInterface;
+use AdOceanSdk\Kernel\Support\MultipartPayload;
 use AdOceanSdk\RequestApi;
+use AdOceanSdk\RequestFormatEnum;
 use AdOceanSdk\RequestMethodEnum;
 
 /**
@@ -16,9 +18,14 @@ class FileAudioAdPostApi extends RequestApi
 
     protected RequestMethodEnum $method = RequestMethodEnum::POST;
 
+    protected ?RequestFormatEnum $requestFormat = RequestFormatEnum::MULTIPART;
+
     public function call(\AdOceanSdk\File\Params\FileAudioAdPostParams|RequestParamInterface|array $params = []): \AdOceanSdk\File\Response\FileAudioAdPostResponse
     {
-        $response = parent::call($params);
+        $params = is_array($params) ? $params : $params->toArray();
+        $formParams = MultipartPayload::build($params, 'audio_file');
+
+        $response = parent::call($formParams);
 
         return \AdOceanSdk\File\Response\FileAudioAdPostResponse::from($response->toArray());
     }

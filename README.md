@@ -399,7 +399,7 @@ $config = SdkConfig::make()->setLogger(new NullLogger());
 
 - SDK 使用 PSR-3 logger。
 - 默认会记录请求发送和请求完成的 `debug` 日志。
-- 网络异常会记录为 `error` 日志。
+- SDK 异常（网络、鉴权、限流、业务错误等）会记录为 `error` 日志；初始化后也可通过 `RequestClient::setLogger()` 动态替换 logger。
 - 这适合接入你的统一日志系统、trace 系统或调试输出。
 
 ### 异步与批量调用

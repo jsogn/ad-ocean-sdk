@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use AdOceanSdk\Kernel\Exceptions\ApiResponseException;
+use AdOceanSdk\Kernel\Exceptions\AuthException;
 use AdOceanSdk\Kernel\Exceptions\MalformedResponseException;
 use AdOceanSdk\Kernel\Exceptions\NetworkException;
+use AdOceanSdk\Kernel\Exceptions\RateLimitException;
 use AdOceanSdk\Kernel\Interface\RequestClientInterface;
 use AdOceanSdk\Kernel\Middleware\MiddlewareInterface;
 use AdOceanSdk\Kernel\Middleware\RequestContext;
@@ -19,10 +21,12 @@ use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
 use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\AbstractLogger;
 
 final class RequestClientPipelineTest extends TestCase
 {
@@ -136,6 +140,144 @@ final class RequestClientPipelineTest extends TestCase
 
         $this->expectException(MalformedResponseException::class);
         $client->call(new RcGetApi());
+    }
+
+    public function testMalformedResponseMissingRequiredFieldsThrowsMalformedResponseException(): void
+    {
+        $client = $this->makeClient(new MockHandler([new Response(200, [], '{"data":[]}')]));
+
+        $this->expectException(MalformedResponseException::class);
+        $client->call(new RcGetApi());
+    }
+
+    public function testMalformedResponseDataShapeThrowsMalformedResponseException(): void
+    {
+        $client = $this->makeClient(new MockHandler([
+            new Response(200, [], '{"code":0,"message":"ok","request_id":"r","data":"invalid"}'),
+        ]));
+
+        $this->expectException(MalformedResponseException::class);
+        $client->call(new RcGetApi());
+    }
+
+    public function testHttp401IsMappedToAuthException(): void
+    {
+        $client = $this->makeClient(new MockHandler([
+            new Response(401, [], json_encode([
+                'code' => 40100,
+                'message' => 'token expired',
+                'request_id' => 'http-401',
+                'data' => [],
+            ], JSON_THROW_ON_ERROR)),
+        ]));
+
+        try {
+            $client->call(new RcGetApi());
+            self::fail('expected AuthException');
+        } catch (AuthException $e) {
+            self::assertSame(40100, $e->getCode());
+            self::assertSame('token expired', $e->getMessage());
+            self::assertSame('http-401', $e->getRequestId());
+        }
+    }
+
+    public function testHttp429IsMappedToRateLimitException(): void
+    {
+        $client = $this->makeClient(new MockHandler([
+            new Response(429, [], 'too many requests'),
+        ]));
+
+        try {
+            $client->call(new RcGetApi());
+            self::fail('expected RateLimitException');
+        } catch (RateLimitException $e) {
+            self::assertSame(429, $e->getCode());
+            self::assertSame('Too Many Requests', $e->getMessage());
+        }
+    }
+
+    public function testOAuthRefreshRetriesHttp401(): void
+    {
+        $history = [];
+        $tokens = ['old-token', 'new-token'];
+        $refreshes = 0;
+        $mock = new MockHandler([
+            new Response(401, [], json_encode([
+                'code' => 40100,
+                'message' => 'token expired',
+                'request_id' => 'http-401',
+                'data' => [],
+            ], JSON_THROW_ON_ERROR)),
+            $this->okResp(0, 'ok'),
+        ]);
+        $stack = HandlerStack::create($mock);
+        $stack->push(Middleware::history($history));
+        $client = RequestClient::fromConfig(
+            SdkConfig::make()->setOAuthTokenProvider(
+                tokenGetter: fn (): string => $tokens[0],
+                tokenRefresher: function () use (&$refreshes, &$tokens): string {
+                    $refreshes++;
+                    array_shift($tokens);
+                    return $tokens[0];
+                },
+            )
+        )->setHttpClient(new Client([
+            'base_uri' => 'https://api.oceanengine.com/',
+            'handler' => $stack,
+        ]));
+
+        $response = $client->call(new RcGetApi());
+
+        self::assertSame(0, $response->getCode());
+        self::assertSame(1, $refreshes);
+        self::assertCount(2, $history);
+        self::assertSame('old-token', $history[0]['request']->getHeaderLine('Access-Token'));
+        self::assertSame('new-token', $history[1]['request']->getHeaderLine('Access-Token'));
+    }
+
+    public function testRetryRetriesHttp429(): void
+    {
+        $history = [];
+        $mock = new MockHandler([
+            new Response(429, [], 'too many requests'),
+            $this->okResp(0, 'ok'),
+        ]);
+        $stack = HandlerStack::create($mock);
+        $stack->push(Middleware::history($history));
+        $client = RequestClient::fromConfig(
+            SdkConfig::make()->setRetryPolicy(maxAttempts: 2, baseDelayMs: 0, maxDelayMs: 0)
+        )->setHttpClient(new Client([
+            'base_uri' => 'https://api.oceanengine.com/',
+            'handler' => $stack,
+        ]));
+
+        $response = $client->call(new RcGetApi());
+
+        self::assertSame(0, $response->getCode());
+        self::assertCount(2, $history);
+    }
+
+    public function testSetLoggerUpdatesRuntimeLoggingMiddleware(): void
+    {
+        $records = [];
+        $logger = new class($records) extends AbstractLogger {
+            public function __construct(private array &$records)
+            {
+            }
+
+            public function log($level, string|\Stringable $message, array $context = []): void
+            {
+                $this->records[] = [$level, (string) $message];
+            }
+        };
+        $client = $this->makeClient(new MockHandler([$this->okResp(0, 'ok')]));
+
+        $client->setLogger($logger);
+        $client->call(new RcGetApi());
+
+        self::assertNotEmpty($records);
+        self::assertSame(['debug', 'AdOceanSdk request sending'], $records[0]);
+        self::assertSame($logger, $client->getLogger());
     }
 
     public function testCustomClientImplementationCanBeInjectedIntoApplication(): void

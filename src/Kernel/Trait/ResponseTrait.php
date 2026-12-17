@@ -2,6 +2,8 @@
 
 namespace AdOceanSdk\Kernel\Trait;
 
+use AdOceanSdk\Kernel\Exceptions\MalformedResponseException;
+
 trait ResponseTrait
 {
     public int    $code;
@@ -12,14 +14,40 @@ trait ResponseTrait
 
     public static function fromJsonString(string $jsonString): static
     {
-        $response = json_decode($jsonString, true);
+        try {
+            $response = json_decode($jsonString, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $e) {
+            throw new MalformedResponseException(
+                'Failed to decode JSON response: ' . $e->getMessage(),
+                $jsonString,
+                $e,
+            );
+        }
 
-        return static::from([
-            'code'       => $response['code'],
-            'message'    => $response['message'],
-            'data'       => $response['data'] ?? [],
-            'request_id' => $response['request_id']
-        ]);
+        if (
+            !is_array($response)
+            || !isset($response['code'], $response['message'], $response['request_id'])
+        ) {
+            throw new MalformedResponseException(
+                'Decoded response payload is missing required fields: code, message, request_id',
+                $jsonString,
+            );
+        }
+
+        try {
+            return static::from([
+                'code'       => $response['code'],
+                'message'    => $response['message'],
+                'data'       => $response['data'] ?? [],
+                'request_id' => $response['request_id'],
+            ]);
+        } catch (\TypeError $e) {
+            throw new MalformedResponseException(
+                'Failed to hydrate response payload: ' . $e->getMessage(),
+                $jsonString,
+                $e,
+            );
+        }
     }
 
     public static function from(array $data): static
@@ -37,11 +65,11 @@ trait ResponseTrait
 
     public function toArray(): array
     {
-        if ($this->_raw) {
+        if ($this->_raw !== []) {
             return $this->_raw;
         }
 
-        return static::toArray();
+        return parent::toArray();
     }
 
     public function getCode(): int

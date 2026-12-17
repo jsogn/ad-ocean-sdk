@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace AdOceanSdk;
 
 use AdOceanSdk\Kernel\Data\Data;
+use AdOceanSdk\Kernel\Exceptions\AuthException;
 use AdOceanSdk\Kernel\Exceptions\MalformedResponseException;
 use AdOceanSdk\Kernel\Exceptions\NetworkException;
+use AdOceanSdk\Kernel\Exceptions\RateLimitException;
 use AdOceanSdk\Kernel\Interface\RequestClientInterface;
 use AdOceanSdk\Kernel\Interface\RequestParamInterface;
 use AdOceanSdk\Kernel\Interface\ResponseInterface;
@@ -16,6 +18,7 @@ use AdOceanSdk\Kernel\Middleware\Pipeline;
 use AdOceanSdk\Kernel\Middleware\RequestContext;
 use AdOceanSdk\Kernel\Support\InlineRequestApi;
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Promise\Create as PromiseCreate;
 use GuzzleHttp\Promise\Each as PromiseEach;
 use GuzzleHttp\Promise\PromiseInterface;
@@ -51,6 +54,8 @@ class RequestClient implements RequestClientInterface
 
     private LoggerInterface $logger;
 
+    private LoggingMiddleware $loggingMiddleware;
+
     private Pipeline $pipeline;
 
     private function __construct(?SdkConfig $config = null)
@@ -73,6 +78,7 @@ class RequestClient implements RequestClientInterface
             }
         }
 
+        $this->loggingMiddleware = new LoggingMiddleware($this->logger);
         $this->initDefaultPipeline($config);
     }
 
@@ -277,6 +283,7 @@ class RequestClient implements RequestClientInterface
     public function setLogger(LoggerInterface $logger): static
     {
         $this->logger = $logger;
+        $this->loggingMiddleware->setLogger($logger);
         return $this;
     }
 
@@ -308,7 +315,7 @@ class RequestClient implements RequestClientInterface
 
     private function initDefaultPipeline(?SdkConfig $config): void
     {
-        $this->pipeline->push(new LoggingMiddleware($this->logger));
+        $this->pipeline->push($this->loggingMiddleware);
 
         if ($config === null) {
             return;
@@ -403,13 +410,13 @@ class RequestClient implements RequestClientInterface
             $promise = $this->getHttpClient()->requestAsync($context->method, $context->uri, $context->options);
         } catch (\Throwable $e) {
             // 极少数 Guzzle 在构造请求阶段直接抛同步异常的场景
-            return PromiseCreate::rejectionFor($this->wrapAsNetworkException($context, $e));
+            return PromiseCreate::rejectionFor($this->mapRequestException($context, $e));
         }
 
         return $promise->then(
             fn (PsrResponseInterface $response): RequestResponse => $this->decodeResponse($response),
             function (\Throwable $e) use ($context): never {
-                throw $this->wrapAsNetworkException($context, $e);
+                throw $this->mapRequestException($context, $e);
             },
         );
     }
@@ -432,7 +439,77 @@ class RequestClient implements RequestClientInterface
             throw new MalformedResponseException('Decoded response payload is not an array', $body);
         }
 
-        return RequestResponse::from($payload);
+        if (!isset($payload['code'], $payload['message'], $payload['request_id'])) {
+            throw new MalformedResponseException(
+                'Decoded response payload is missing required fields: code, message, request_id',
+                $body,
+            );
+        }
+
+        try {
+            return RequestResponse::from($payload);
+        } catch (\TypeError $e) {
+            throw new MalformedResponseException(
+                'Failed to hydrate response payload: ' . $e->getMessage(),
+                $body,
+                $e,
+            );
+        }
+    }
+
+    private function mapRequestException(RequestContext $context, \Throwable $e): \Throwable
+    {
+        if ($e instanceof RequestException) {
+            $httpResponse = $e->getResponse();
+            if ($httpResponse instanceof PsrResponseInterface) {
+                $statusCode = $httpResponse->getStatusCode();
+                if ($statusCode === 401) {
+                    return new AuthException($this->decodeErrorResponse($httpResponse));
+                }
+                if ($statusCode === 429) {
+                    return new RateLimitException($this->decodeErrorResponse($httpResponse));
+                }
+            }
+        }
+
+        return $this->wrapAsNetworkException($context, $e);
+    }
+
+    private function decodeErrorResponse(PsrResponseInterface $httpResponse): RequestResponse
+    {
+        $body = (string) $httpResponse->getBody();
+        $payload = json_decode($body, true);
+        $statusCode = $httpResponse->getStatusCode();
+        $fallbackMessage = $httpResponse->getReasonPhrase() ?: 'HTTP error';
+        $fallbackRequestId = $httpResponse->getHeaderLine('X-Request-Id');
+
+        if (!is_array($payload)) {
+            $payload = [];
+        }
+
+        if (!isset($payload['code']) || !is_scalar($payload['code'])) {
+            $payload['code'] = $statusCode;
+        }
+        if (!isset($payload['message']) || !is_scalar($payload['message'])) {
+            $payload['message'] = $fallbackMessage;
+        }
+        if (!isset($payload['request_id']) || !is_scalar($payload['request_id'])) {
+            $payload['request_id'] = $fallbackRequestId;
+        }
+        if (!isset($payload['data']) || !is_array($payload['data'])) {
+            $payload['data'] = [];
+        }
+
+        try {
+            return RequestResponse::from($payload);
+        } catch (\TypeError) {
+            return RequestResponse::from([
+                'code' => $statusCode,
+                'message' => $fallbackMessage,
+                'request_id' => $fallbackRequestId,
+                'data' => [],
+            ]);
+        }
     }
 
     private function wrapAsNetworkException(RequestContext $context, \Throwable $e): NetworkException
