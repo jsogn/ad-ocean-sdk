@@ -1,6 +1,127 @@
 <?php
 
 return array (
+  'openEbpAccountCreatePostApi' => 
+  array (
+    'desc' => '工作台组织下创建账户',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1873739173952896',
+    'call' => 'AdOceanSdk\\EBP\\Api\\EbpAccountCreatePostApi',
+    'params' => 'AdOceanSdk\\EBP\\Params\\EbpAccountCreatePostParams',
+    'response' => 'AdOceanSdk\\EBP\\Response\\EbpAccountCreatePostResponse',
+    'request_method' => 'POST',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/ebp/account/create/',
+    'generated_files' => 
+    array (
+      0 => 'EBP/Data/EbpAccountCreatePostParamOwnerUserData.php',
+      1 => 'EBP/Params/EbpAccountCreatePostParams.php',
+      2 => 'EBP/Data/EbpAccountCreatePostResponseResultsData.php',
+      3 => 'EBP/Data/EbpAccountCreatePostResponseData.php',
+      4 => 'EBP/Response/EbpAccountCreatePostResponse.php',
+      5 => 'EBP/Api/EbpAccountCreatePostApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openEbpAdvBindGroupGetGetApi' => 
+  array (
+    'desc' => '工作台组织管理——查看账户绑定组织',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1873740163136728',
+    'call' => 'AdOceanSdk\\EBP\\Api\\EbpAdvBindGroupGetGetApi',
+    'params' => 'AdOceanSdk\\EBP\\Params\\EbpAdvBindGroupGetGetParams',
+    'response' => 'AdOceanSdk\\EBP\\Response\\EbpAdvBindGroupGetGetResponse',
+    'request_method' => 'GET',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/ebp/adv_bind_group/get/',
+    'generated_files' => 
+    array (
+      0 => 'EBP/Params/EbpAdvBindGroupGetGetParams.php',
+      1 => 'EBP/Data/EbpAdvBindGroupGetGetResponseGroupInfosData.php',
+      2 => 'EBP/Data/EbpAdvBindGroupGetGetResponseData.php',
+      3 => 'EBP/Response/EbpAdvBindGroupGetGetResponse.php',
+      4 => 'EBP/Api/EbpAdvBindGroupGetGetApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openEbpAdvertiserAllListGetApi' => 
+  array (
+    'desc' => '获取升级版巨量引擎工作台下全量账户',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1877181848465418',
+    'call' => 'AdOceanSdk\\EBP\\Api\\EbpAdvertiserAllListGetApi',
+    'params' => 'AdOceanSdk\\EBP\\Params\\EbpAdvertiserAllListGetParams',
+    'response' => 'AdOceanSdk\\EBP\\Response\\EbpAdvertiserAllListGetResponse',
+    'request_method' => 'GET',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/ebp/advertiser_all/list/',
+    'generated_files' => 
+    array (
+      0 => 'EBP/Params/EbpAdvertiserAllListGetParams.php',
+      1 => 'EBP/Data/EbpAdvertiserAllListGetResponseAccountsData.php',
+      2 => 'EBP/Data/EbpAdvertiserAllListGetResponseData.php',
+      3 => 'EBP/Response/EbpAdvertiserAllListGetResponse.php',
+      4 => 'EBP/Api/EbpAdvertiserAllListGetApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openEbpGroupBindAccountCreatePostApi' => 
+  array (
+    'desc' => '工作台组织管理——绑定账户',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1873739341685916',
+    'call' => 'AdOceanSdk\\EBP\\Api\\EbpGroupBindAccountCreatePostApi',
+    'params' => 'AdOceanSdk\\EBP\\Params\\EbpGroupBindAccountCreatePostParams',
+    'response' => 'AdOceanSdk\\EBP\\Response\\EbpGroupBindAccountCreatePostResponse',
+    'request_method' => 'POST',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/ebp/group_bind_account/create/',
+    'generated_files' => 
+    array (
+      0 => 'EBP/Data/EbpGroupBindAccountCreatePostParamBindModelData.php',
+      1 => 'EBP/Data/EbpGroupBindAccountCreatePostParamAccountsData.php',
+      2 => 'EBP/Params/EbpGroupBindAccountCreatePostParams.php',
+      3 => 'EBP/Data/EbpGroupBindAccountCreatePostResponseFailedAccountsData.php',
+      4 => 'EBP/Data/EbpGroupBindAccountCreatePostResponseData.php',
+      5 => 'EBP/Response/EbpGroupBindAccountCreatePostResponse.php',
+      6 => 'EBP/Api/EbpGroupBindAccountCreatePostApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openEbpGroupBindAccountDeletePostApi' => 
+  array (
+    'desc' => '工作台组织管理——解绑账户',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1873738023776650',
+    'call' => 'AdOceanSdk\\EBP\\Api\\EbpGroupBindAccountDeletePostApi',
+    'params' => 'AdOceanSdk\\EBP\\Params\\EbpGroupBindAccountDeletePostParams',
+    'response' => 'AdOceanSdk\\EBP\\Response\\EbpGroupBindAccountDeletePostResponse',
+    'request_method' => 'POST',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/ebp/group_bind_account/delete/',
+    'generated_files' => 
+    array (
+      0 => 'EBP/Data/EbpGroupBindAccountDeletePostParamAccountsGroupQueriesData.php',
+      1 => 'EBP/Data/EbpGroupBindAccountDeletePostParamAccountsData.php',
+      2 => 'EBP/Params/EbpGroupBindAccountDeletePostParams.php',
+      3 => 'EBP/Data/EbpGroupBindAccountDeletePostResponseFailedAccountsData.php',
+      4 => 'EBP/Data/EbpGroupBindAccountDeletePostResponseData.php',
+      5 => 'EBP/Response/EbpGroupBindAccountDeletePostResponse.php',
+      6 => 'EBP/Api/EbpGroupBindAccountDeletePostApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openEbpGroupBindAccountUpdatePostApi' => 
+  array (
+    'desc' => '工作台组织管理——组织内账户转移',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1873738841264328',
+    'call' => 'AdOceanSdk\\EBP\\Api\\EbpGroupBindAccountUpdatePostApi',
+    'params' => 'AdOceanSdk\\EBP\\Params\\EbpGroupBindAccountUpdatePostParams',
+    'response' => 'AdOceanSdk\\EBP\\Response\\EbpGroupBindAccountUpdatePostResponse',
+    'request_method' => 'POST',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/ebp/group_bind_account/update/',
+    'generated_files' => 
+    array (
+      0 => 'EBP/Data/EbpGroupBindAccountUpdatePostParamAccountsGroupQueriesData.php',
+      1 => 'EBP/Data/EbpGroupBindAccountUpdatePostParamAccountsData.php',
+      2 => 'EBP/Params/EbpGroupBindAccountUpdatePostParams.php',
+      3 => 'EBP/Data/EbpGroupBindAccountUpdatePostResponseFailedAccountsData.php',
+      4 => 'EBP/Data/EbpGroupBindAccountUpdatePostResponseData.php',
+      5 => 'EBP/Response/EbpGroupBindAccountUpdatePostResponse.php',
+      6 => 'EBP/Api/EbpGroupBindAccountUpdatePostApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
   'openEbpMaterialListGetApi' => 
   array (
     'desc' => '获取组织维度视频列表（ebp）NEW',
@@ -20,6 +141,64 @@ return array (
       5 => 'Tools/Data/EbpMaterialListGetResponseData.php',
       6 => 'Tools/Response/EbpMaterialListGetResponse.php',
       7 => 'Tools/Api/EbpMaterialListGetApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openEbpRolePermissionGetGetApi' => 
+  array (
+    'desc' => 'EBP用户角色接口权限查询',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1872666215168064',
+    'call' => 'AdOceanSdk\\EBP\\Api\\EbpRolePermissionGetGetApi',
+    'params' => 'AdOceanSdk\\EBP\\Params\\EbpRolePermissionGetGetParams',
+    'response' => 'AdOceanSdk\\EBP\\Response\\EbpRolePermissionGetGetResponse',
+    'request_method' => 'GET',
+    'request_url' => 'https://api.oceanengine.com/open_api/2/ebp/role_permission/get/',
+    'generated_files' => 
+    array (
+      0 => 'EBP/Params/EbpRolePermissionGetGetParams.php',
+      1 => 'EBP/Data/EbpRolePermissionGetGetResponsePermissionScopePermissionData.php',
+      2 => 'EBP/Data/EbpRolePermissionGetGetResponsePermissionScopeData.php',
+      3 => 'EBP/Data/EbpRolePermissionGetGetResponseData.php',
+      4 => 'EBP/Response/EbpRolePermissionGetGetResponse.php',
+      5 => 'EBP/Api/EbpRolePermissionGetGetApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openEbpSubGroupCreatePostApi' => 
+  array (
+    'desc' => '工作台组织管理——创建子组织',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1873739066289152',
+    'call' => 'AdOceanSdk\\EBP\\Api\\EbpSubGroupCreatePostApi',
+    'params' => 'AdOceanSdk\\EBP\\Params\\EbpSubGroupCreatePostParams',
+    'response' => 'AdOceanSdk\\EBP\\Response\\EbpSubGroupCreatePostResponse',
+    'request_method' => 'POST',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/ebp/sub_group/create/',
+    'generated_files' => 
+    array (
+      0 => 'EBP/Params/EbpSubGroupCreatePostParams.php',
+      1 => 'EBP/Data/EbpSubGroupCreatePostResponseData.php',
+      2 => 'EBP/Response/EbpSubGroupCreatePostResponse.php',
+      3 => 'EBP/Api/EbpSubGroupCreatePostApi.php',
+    ),
+    'naming_strategy' => 'legacy',
+  ),
+  'openEbpTaskInfoGetGetApi' => 
+  array (
+    'desc' => '查看异步任务执行进度/结果',
+    'doc' => 'https://open.oceanengine.com/labels/7/docs/1873739525036032',
+    'call' => 'AdOceanSdk\\EBP\\Api\\EbpTaskInfoGetGetApi',
+    'params' => 'AdOceanSdk\\EBP\\Params\\EbpTaskInfoGetGetParams',
+    'response' => 'AdOceanSdk\\EBP\\Response\\EbpTaskInfoGetGetResponse',
+    'request_method' => 'GET',
+    'request_url' => 'https://api.oceanengine.com/open_api/v3.0/ebp/task_info/get/',
+    'generated_files' => 
+    array (
+      0 => 'EBP/Data/EbpTaskInfoGetGetParamFilterData.php',
+      1 => 'EBP/Params/EbpTaskInfoGetGetParams.php',
+      2 => 'EBP/Data/EbpTaskInfoGetGetResponseAccountRowsData.php',
+      3 => 'EBP/Data/EbpTaskInfoGetGetResponseData.php',
+      4 => 'EBP/Response/EbpTaskInfoGetGetResponse.php',
+      5 => 'EBP/Api/EbpTaskInfoGetGetApi.php',
     ),
     'naming_strategy' => 'legacy',
   ),

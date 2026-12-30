@@ -622,6 +622,24 @@ interface OpenApiInterface
     public function openDpaEbpProductUpdatePostApi(\AdOceanSdk\DPA\Params\DpaEbpProductUpdatePostParams|array $params = []): \AdOceanSdk\DPA\Response\DpaEbpProductUpdatePostResponse;
 
     /**
+     * 工作台组织下创建账户
+     * https://open.oceanengine.com/labels/7/docs/1873739173952896
+     */
+    public function openEbpAccountCreatePostApi(\AdOceanSdk\EBP\Params\EbpAccountCreatePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpAccountCreatePostResponse;
+
+    /**
+     * 工作台组织管理——查看账户绑定组织
+     * https://open.oceanengine.com/labels/7/docs/1873740163136728
+     */
+    public function openEbpAdvBindGroupGetGetApi(\AdOceanSdk\EBP\Params\EbpAdvBindGroupGetGetParams|array $params = []): \AdOceanSdk\EBP\Response\EbpAdvBindGroupGetGetResponse;
+
+    /**
+     * 获取升级版巨量引擎工作台下全量账户
+     * https://open.oceanengine.com/labels/7/docs/1877181848465418
+     */
+    public function openEbpAdvertiserAllListGetApi(\AdOceanSdk\EBP\Params\EbpAdvertiserAllListGetParams|array $params = []): \AdOceanSdk\EBP\Response\EbpAdvertiserAllListGetResponse;
+
+    /**
      * 获取升级版巨量引擎工作台下账户列表
      * https://open.oceanengine.com/labels/7/docs/1829550825614739?origin=left_nav
      */
@@ -646,6 +664,24 @@ interface OpenApiInterface
     public function openEbpAdvertiserTaskListGetApi(\AdOceanSdk\EBP\Params\EbpAdvertiserTaskListGetParams|array $params = []): \AdOceanSdk\EBP\Response\EbpAdvertiserTaskListGetResponse;
 
     /**
+     * 工作台组织管理——绑定账户
+     * https://open.oceanengine.com/labels/7/docs/1873739341685916
+     */
+    public function openEbpGroupBindAccountCreatePostApi(\AdOceanSdk\EBP\Params\EbpGroupBindAccountCreatePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpGroupBindAccountCreatePostResponse;
+
+    /**
+     * 工作台组织管理——解绑账户
+     * https://open.oceanengine.com/labels/7/docs/1873738023776650
+     */
+    public function openEbpGroupBindAccountDeletePostApi(\AdOceanSdk\EBP\Params\EbpGroupBindAccountDeletePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpGroupBindAccountDeletePostResponse;
+
+    /**
+     * 工作台组织管理——组织内账户转移
+     * https://open.oceanengine.com/labels/7/docs/1873738841264328
+     */
+    public function openEbpGroupBindAccountUpdatePostApi(\AdOceanSdk\EBP\Params\EbpGroupBindAccountUpdatePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpGroupBindAccountUpdatePostResponse;
+
+    /**
      * 获取工作台组织关系（升级版）
      * https://open.oceanengine.com/labels/7/docs/1829551362400384?origin=left_nav
      */
@@ -656,6 +692,24 @@ interface OpenApiInterface
      * https://open.oceanengine.com/labels/7/docs/1871578054932524?origin=left_nav
      */
     public function openEbpMaterialListGetApi(\AdOceanSdk\Tools\Params\EbpMaterialListGetParams|array $params = []): \AdOceanSdk\Tools\Response\EbpMaterialListGetResponse;
+
+    /**
+     * EBP用户角色接口权限查询
+     * https://open.oceanengine.com/labels/7/docs/1872666215168064
+     */
+    public function openEbpRolePermissionGetGetApi(\AdOceanSdk\EBP\Params\EbpRolePermissionGetGetParams|array $params = []): \AdOceanSdk\EBP\Response\EbpRolePermissionGetGetResponse;
+
+    /**
+     * 工作台组织管理——创建子组织
+     * https://open.oceanengine.com/labels/7/docs/1873739066289152
+     */
+    public function openEbpSubGroupCreatePostApi(\AdOceanSdk\EBP\Params\EbpSubGroupCreatePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpSubGroupCreatePostResponse;
+
+    /**
+     * 查看异步任务执行进度/结果
+     * https://open.oceanengine.com/labels/7/docs/1873739525036032
+     */
+    public function openEbpTaskInfoGetGetApi(\AdOceanSdk\EBP\Params\EbpTaskInfoGetGetParams|array $params = []): \AdOceanSdk\EBP\Response\EbpTaskInfoGetGetResponse;
 
     /**
      * 创建事件资产

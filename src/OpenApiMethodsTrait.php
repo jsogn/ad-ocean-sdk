@@ -1233,6 +1233,42 @@ trait OpenApiMethodsTrait
     }
 
     /**
+     * 工作台组织下创建账户
+     * https://open.oceanengine.com/labels/7/docs/1873739173952896
+     */
+    public function openEbpAccountCreatePostApi(\AdOceanSdk\EBP\Params\EbpAccountCreatePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpAccountCreatePostResponse
+    {
+        /** @var \AdOceanSdk\EBP\Response\EbpAccountCreatePostResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 工作台组织管理——查看账户绑定组织
+     * https://open.oceanengine.com/labels/7/docs/1873740163136728
+     */
+    public function openEbpAdvBindGroupGetGetApi(\AdOceanSdk\EBP\Params\EbpAdvBindGroupGetGetParams|array $params = []): \AdOceanSdk\EBP\Response\EbpAdvBindGroupGetGetResponse
+    {
+        /** @var \AdOceanSdk\EBP\Response\EbpAdvBindGroupGetGetResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 获取升级版巨量引擎工作台下全量账户
+     * https://open.oceanengine.com/labels/7/docs/1877181848465418
+     */
+    public function openEbpAdvertiserAllListGetApi(\AdOceanSdk\EBP\Params\EbpAdvertiserAllListGetParams|array $params = []): \AdOceanSdk\EBP\Response\EbpAdvertiserAllListGetResponse
+    {
+        /** @var \AdOceanSdk\EBP\Response\EbpAdvertiserAllListGetResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
      * 获取升级版巨量引擎工作台下账户列表
      * https://open.oceanengine.com/labels/7/docs/1829550825614739?origin=left_nav
      */
@@ -1281,6 +1317,42 @@ trait OpenApiMethodsTrait
     }
 
     /**
+     * 工作台组织管理——绑定账户
+     * https://open.oceanengine.com/labels/7/docs/1873739341685916
+     */
+    public function openEbpGroupBindAccountCreatePostApi(\AdOceanSdk\EBP\Params\EbpGroupBindAccountCreatePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpGroupBindAccountCreatePostResponse
+    {
+        /** @var \AdOceanSdk\EBP\Response\EbpGroupBindAccountCreatePostResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 工作台组织管理——解绑账户
+     * https://open.oceanengine.com/labels/7/docs/1873738023776650
+     */
+    public function openEbpGroupBindAccountDeletePostApi(\AdOceanSdk\EBP\Params\EbpGroupBindAccountDeletePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpGroupBindAccountDeletePostResponse
+    {
+        /** @var \AdOceanSdk\EBP\Response\EbpGroupBindAccountDeletePostResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 工作台组织管理——组织内账户转移
+     * https://open.oceanengine.com/labels/7/docs/1873738841264328
+     */
+    public function openEbpGroupBindAccountUpdatePostApi(\AdOceanSdk\EBP\Params\EbpGroupBindAccountUpdatePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpGroupBindAccountUpdatePostResponse
+    {
+        /** @var \AdOceanSdk\EBP\Response\EbpGroupBindAccountUpdatePostResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
      * 获取工作台组织关系（升级版）
      * https://open.oceanengine.com/labels/7/docs/1829551362400384?origin=left_nav
      */
@@ -1299,6 +1371,42 @@ trait OpenApiMethodsTrait
     public function openEbpMaterialListGetApi(\AdOceanSdk\Tools\Params\EbpMaterialListGetParams|array $params = []): \AdOceanSdk\Tools\Response\EbpMaterialListGetResponse
     {
         /** @var \AdOceanSdk\Tools\Response\EbpMaterialListGetResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * EBP用户角色接口权限查询
+     * https://open.oceanengine.com/labels/7/docs/1872666215168064
+     */
+    public function openEbpRolePermissionGetGetApi(\AdOceanSdk\EBP\Params\EbpRolePermissionGetGetParams|array $params = []): \AdOceanSdk\EBP\Response\EbpRolePermissionGetGetResponse
+    {
+        /** @var \AdOceanSdk\EBP\Response\EbpRolePermissionGetGetResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 工作台组织管理——创建子组织
+     * https://open.oceanengine.com/labels/7/docs/1873739066289152
+     */
+    public function openEbpSubGroupCreatePostApi(\AdOceanSdk\EBP\Params\EbpSubGroupCreatePostParams|array $params = []): \AdOceanSdk\EBP\Response\EbpSubGroupCreatePostResponse
+    {
+        /** @var \AdOceanSdk\EBP\Response\EbpSubGroupCreatePostResponse $response */
+        $response = $this->callApi(__FUNCTION__, $params);
+
+        return $response;
+    }
+
+    /**
+     * 查看异步任务执行进度/结果
+     * https://open.oceanengine.com/labels/7/docs/1873739525036032
+     */
+    public function openEbpTaskInfoGetGetApi(\AdOceanSdk\EBP\Params\EbpTaskInfoGetGetParams|array $params = []): \AdOceanSdk\EBP\Response\EbpTaskInfoGetGetResponse
+    {
+        /** @var \AdOceanSdk\EBP\Response\EbpTaskInfoGetGetResponse $response */
         $response = $this->callApi(__FUNCTION__, $params);
 
         return $response;

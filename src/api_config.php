@@ -1124,6 +1124,39 @@ return [
         'response' => AdOceanSdk\DPA\Response\DpaEbpProductUpdatePostResponse::class,
     ],
     /**
+    * @desc 工作台组织下创建账户
+    * @doc  https://open.oceanengine.com/labels/7/docs/1873739173952896
+    **/
+    'openEbpAccountCreatePostApi' => [
+        'desc' => '工作台组织下创建账户',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1873739173952896',
+        'call' => AdOceanSdk\EBP\Api\EbpAccountCreatePostApi::class,
+        'params' => AdOceanSdk\EBP\Params\EbpAccountCreatePostParams::class,
+        'response' => AdOceanSdk\EBP\Response\EbpAccountCreatePostResponse::class,
+    ],
+    /**
+    * @desc 工作台组织管理——查看账户绑定组织
+    * @doc  https://open.oceanengine.com/labels/7/docs/1873740163136728
+    **/
+    'openEbpAdvBindGroupGetGetApi' => [
+        'desc' => '工作台组织管理——查看账户绑定组织',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1873740163136728',
+        'call' => AdOceanSdk\EBP\Api\EbpAdvBindGroupGetGetApi::class,
+        'params' => AdOceanSdk\EBP\Params\EbpAdvBindGroupGetGetParams::class,
+        'response' => AdOceanSdk\EBP\Response\EbpAdvBindGroupGetGetResponse::class,
+    ],
+    /**
+    * @desc 获取升级版巨量引擎工作台下全量账户
+    * @doc  https://open.oceanengine.com/labels/7/docs/1877181848465418
+    **/
+    'openEbpAdvertiserAllListGetApi' => [
+        'desc' => '获取升级版巨量引擎工作台下全量账户',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1877181848465418',
+        'call' => AdOceanSdk\EBP\Api\EbpAdvertiserAllListGetApi::class,
+        'params' => AdOceanSdk\EBP\Params\EbpAdvertiserAllListGetParams::class,
+        'response' => AdOceanSdk\EBP\Response\EbpAdvertiserAllListGetResponse::class,
+    ],
+    /**
     * @desc 获取升级版巨量引擎工作台下账户列表
     * @doc  https://open.oceanengine.com/labels/7/docs/1829550825614739?origin=left_nav
     **/
@@ -1168,6 +1201,39 @@ return [
         'response' => AdOceanSdk\EBP\Response\EbpAdvertiserTaskListGetResponse::class,
     ],
     /**
+    * @desc 工作台组织管理——绑定账户
+    * @doc  https://open.oceanengine.com/labels/7/docs/1873739341685916
+    **/
+    'openEbpGroupBindAccountCreatePostApi' => [
+        'desc' => '工作台组织管理——绑定账户',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1873739341685916',
+        'call' => AdOceanSdk\EBP\Api\EbpGroupBindAccountCreatePostApi::class,
+        'params' => AdOceanSdk\EBP\Params\EbpGroupBindAccountCreatePostParams::class,
+        'response' => AdOceanSdk\EBP\Response\EbpGroupBindAccountCreatePostResponse::class,
+    ],
+    /**
+    * @desc 工作台组织管理——解绑账户
+    * @doc  https://open.oceanengine.com/labels/7/docs/1873738023776650
+    **/
+    'openEbpGroupBindAccountDeletePostApi' => [
+        'desc' => '工作台组织管理——解绑账户',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1873738023776650',
+        'call' => AdOceanSdk\EBP\Api\EbpGroupBindAccountDeletePostApi::class,
+        'params' => AdOceanSdk\EBP\Params\EbpGroupBindAccountDeletePostParams::class,
+        'response' => AdOceanSdk\EBP\Response\EbpGroupBindAccountDeletePostResponse::class,
+    ],
+    /**
+    * @desc 工作台组织管理——组织内账户转移
+    * @doc  https://open.oceanengine.com/labels/7/docs/1873738841264328
+    **/
+    'openEbpGroupBindAccountUpdatePostApi' => [
+        'desc' => '工作台组织管理——组织内账户转移',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1873738841264328',
+        'call' => AdOceanSdk\EBP\Api\EbpGroupBindAccountUpdatePostApi::class,
+        'params' => AdOceanSdk\EBP\Params\EbpGroupBindAccountUpdatePostParams::class,
+        'response' => AdOceanSdk\EBP\Response\EbpGroupBindAccountUpdatePostResponse::class,
+    ],
+    /**
     * @desc 获取工作台组织关系（升级版）
     * @doc  https://open.oceanengine.com/labels/7/docs/1829551362400384?origin=left_nav
     **/
@@ -1188,6 +1254,39 @@ return [
         'call' => AdOceanSdk\Tools\Api\EbpMaterialListGetApi::class,
         'params' => AdOceanSdk\Tools\Params\EbpMaterialListGetParams::class,
         'response' => AdOceanSdk\Tools\Response\EbpMaterialListGetResponse::class,
+    ],
+    /**
+    * @desc EBP用户角色接口权限查询
+    * @doc  https://open.oceanengine.com/labels/7/docs/1872666215168064
+    **/
+    'openEbpRolePermissionGetGetApi' => [
+        'desc' => 'EBP用户角色接口权限查询',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1872666215168064',
+        'call' => AdOceanSdk\EBP\Api\EbpRolePermissionGetGetApi::class,
+        'params' => AdOceanSdk\EBP\Params\EbpRolePermissionGetGetParams::class,
+        'response' => AdOceanSdk\EBP\Response\EbpRolePermissionGetGetResponse::class,
+    ],
+    /**
+    * @desc 工作台组织管理——创建子组织
+    * @doc  https://open.oceanengine.com/labels/7/docs/1873739066289152
+    **/
+    'openEbpSubGroupCreatePostApi' => [
+        'desc' => '工作台组织管理——创建子组织',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1873739066289152',
+        'call' => AdOceanSdk\EBP\Api\EbpSubGroupCreatePostApi::class,
+        'params' => AdOceanSdk\EBP\Params\EbpSubGroupCreatePostParams::class,
+        'response' => AdOceanSdk\EBP\Response\EbpSubGroupCreatePostResponse::class,
+    ],
+    /**
+    * @desc 查看异步任务执行进度/结果
+    * @doc  https://open.oceanengine.com/labels/7/docs/1873739525036032
+    **/
+    'openEbpTaskInfoGetGetApi' => [
+        'desc' => '查看异步任务执行进度/结果',
+        'doc' => 'https://open.oceanengine.com/labels/7/docs/1873739525036032',
+        'call' => AdOceanSdk\EBP\Api\EbpTaskInfoGetGetApi::class,
+        'params' => AdOceanSdk\EBP\Params\EbpTaskInfoGetGetParams::class,
+        'response' => AdOceanSdk\EBP\Response\EbpTaskInfoGetGetResponse::class,
     ],
     /**
     * @desc 创建事件资产
